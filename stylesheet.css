@@ -1,0 +1,377 @@
+* {
+  margin:0; padding:0; box-sizing:border-box;
+}
+body{
+  background: linear-gradient(178deg, rgba(0, 255, 255, 0.27), rgba(255, 255, 0, 0.32), rgba(255, 0, 255, 0.22)); 
+  font-family: "Abril Fatface", serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+h1{
+  margin-bottom: 0.3em;
+  margin-right: 0.3em;
+}
+/* header */
+header {
+  padding: 0.6em;
+  font-family:"Bungee Shade", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-weight: 200;
+  font-size: 1.8em;
+  color:#f6bbf2dc;
+  text-align: center;
+  text-shadow:
+    0 0 8px  #a6f3fc,
+    0 0 32px #f38ae5,
+    0 0 60px #6f4abe;
+  -webkit-text-stroke: 2px #431189;
+  display: flex;
+  flex-direction: row;
+}
+/* status bar */
+.status{
+  display: flex;
+  gap: 0.9em;
+  margin-bottom: 1.5em;
+  font-family: "Abril Fatface",Arial, Helvetica, sans-serif;
+  font-weight: 200;
+  font-size: 1.2em;
+  color: #e885e4;
+  -webkit-text-stroke: 1px #5f339d;
+  align-items: center;
+  justify-content: center;
+}
+.status div {
+  padding: 0.6em 1.2em;
+  border-radius: 0.7em;
+  box-shadow: 0 0 0.5em rgba(0,0,0,0.2);
+  font-weight: 600;
+  min-width: 5.6em;
+  text-align: center;
+}
+/* gameboard */
+#gameBoard{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); 
+  gap: 1.2em; 
+  max-width: 25em; 
+  margin: 0.5em auto; 
+  justify-content: center;
+  align-items: center;
+}
+/* cards */
+.card{
+  width: 6.2em;
+  height: 6.2em;
+  perspective: 800px;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  font-weight: bold;
+  border: 2px solid #333;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.card-front {
+  background: #0428a87b;
+}
+.card-back {
+  background: #d5fbfb;
+  color: #d5fbfb;
+  transform: rotateY(180deg);
+}
+/* controls for background */
+#mute , #unmute{
+  border: none;
+  background-color: transparent;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+/* overlay */
+.overlay h2{
+  color: #2b0c6e;
+}
+.overlay p {
+  color: #71496c; 
+  font-size: larger;
+}
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; 
+}
+#creatorOverlay h1{
+  font-size: 1.3em;
+}
+#rulesOverlay h2{
+  margin-bottom: 0.5em;
+}
+#creatorOverlay{
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+   background: linear-gradient(
+    135deg, 
+    rgba(243, 138, 229, 0.8), 
+    rgba(0, 255, 255, 0.6)   
+  );
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 1.2em 1.8em;
+  border-radius: 0.5em;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  max-width: 20em;
+  text-align: center;
+  display: none;
+}
+#rulesOverlay {
+  display: none;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+   background: linear-gradient(
+    135deg, 
+    rgba(243, 138, 229, 0.8), 
+    rgba(0, 255, 255, 0.6)   
+  );
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 1.2em 1.8em;
+  border-radius: 0.5em;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  max-width: 23em;
+  max-height: 18em;
+  text-align: center;
+}
+#endGameOverlay{
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+   background: linear-gradient(
+    135deg, 
+    rgba(243, 138, 229, 0.8), 
+    rgba(0, 255, 255, 0.6)   
+  );
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  padding: 1.2em 1.8em;
+  border-radius: 0.5em;
+  box-shadow: 0 0 15px rgba(0,0,0,0.5);
+  max-width: 20em;
+  text-align: center;
+  display: none;
+}
+/* restart btn */
+#restartGameBtn {
+  font-family: "Abril Fatface", system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  padding: 0.5em 2em;
+  display: block;     
+  margin: 2em auto;    
+  text-align: center; 
+  border-radius: 3.1em;
+  cursor: pointer;
+  border: 0;
+  color: #f38ae5;
+  background-color: rgb(209, 247, 251);
+  box-shadow: rgb(2, 14, 255) 0 0 0.75em;
+  font-size: 1.25em;
+  transition: all 0.5s ease;
+}
+#restartGameBtn:hover {
+  background-color: hsl(65, 89%, 83%);
+  color: hsl(296, 86%, 69%);
+  box-shadow: rgb(251, 147, 255) 0px 7px 29px 0px;
+}
+#restartGameBtn:active {
+  background-color: hsla(59, 92%, 80%, 0.959);
+  color: hsl(0, 0%, 3%);
+  box-shadow: rgb(255, 1, 208) 0px 0px 0px 0px;
+  transform: translateY(10px);
+  transition: 100ms;
+}
+/* overplay btn */
+.nextBtn , #restartOverlayBtn{
+  font-family: "Abril Fatface",Arial, Helvetica, sans-serif;
+  padding: 0.5em 2em;
+  margin-top: 1em;
+  border-radius: 2.5em;
+  cursor: pointer;
+  border: 0;
+  color: #f38ae5;
+  background-color: rgb(209, 247, 251);
+  box-shadow: rgb(2, 14, 255) 0 0 0.7em;
+  transition: all 0.5s ease;
+}
+.startGame{
+  font-family: "Abril Fatface",Arial, Helvetica, sans-serif;
+  padding: 0.8em 2em;
+  margin-top: 1em;
+  border-radius: 2.5em;
+  cursor: pointer;
+  border: 0;
+  color: #f38ae5;
+  background-color: rgb(209, 247, 251);
+  box-shadow: rgb(2, 14, 255) 0 0 0.7em;
+  transition: all 0.5s ease;
+}
+#restartOverlayBtn:hover{
+  background-color: hsl(65, 89%, 83%);
+  color: hsl(296, 86%, 69%);
+  box-shadow: rgb(251, 147, 255) 0px 7px 29px 0px;
+}
+.startGame:hover{
+  background-color: hsl(65, 89%, 83%);
+  color: hsl(296, 86%, 69%);
+  box-shadow: rgb(251, 147, 255) 0px 7px 29px 0px;
+}
+.nextBtn:hover{
+  background-color: hsl(65, 89%, 83%);
+  color: hsl(296, 86%, 69%);
+  box-shadow: rgb(251, 147, 255) 0px 7px 29px 0px;
+}
+
+/* Media Queries */
+  /* 🔹 Small Phones (up to 480px) */
+@media (max-width: 480px) {
+  header h1{
+    font-size: 1em;
+  }
+  header{
+   margin-top: 0; 
+   line-height: 0%; 
+  }
+  .status{
+   flex-wrap: wrap;
+  }
+  .status div {
+    min-width: 1.9em;
+    padding: 0.4em 0.7em;
+    font-size: 0.8em;
+    font-weight: 600;
+  }
+  #gameBoard {
+    column-gap: 0.5em;
+   
+    
+  }
+  .card {
+    max-width:  4em;
+    max-height:  4em;
+  }
+  #restartGameBtn {
+    font-size: 0.8em;
+    padding: 0.5em 1em;
+    margin-top: 1.5em ;
+  } 
+  #creatorOverlay, #rulesOverlay {
+    max-width: 90%;
+    padding: 1em;
+  }
+  #rulesOverlay{
+    max-height: fit-content;
+  }
+}
+/* 🔹 Tablets (481px – 768px) */
+@media (max-width: 768px) {
+  header {
+    font-size: 1.5em;
+    margin-top: 6em;
+    margin-bottom: 1em;
+    margin-left: 0.5em;
+  }
+  .status {
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 1em;
+    margin-bottom: 2em;
+    margin-top: 1em;
+  }
+  .card {
+    width: min(22vw, 6em);
+    height: min(22vw, 6em);
+  }
+  #restartGameBtn {
+    margin-top: 2em;
+    padding: 0.5em 2em;
+  }
+  #creatorOverlay, #rulesOverlay {
+    max-width: 80%;
+  }
+  #creatorOverlay h2{
+      margin-top: 0.5em;
+  }
+  .nextBtn{
+      padding: 0.5em 2em;
+      margin-top: 1em;
+  }
+  #rulesOverlay h2{
+      margin-bottom: 0.5em;
+  }
+  .startGame{
+      margin-top: 1em;
+      margin-bottom: 0.5em;
+  }
+}
+ @media (min-width: 1024px) {
+   header{
+    line-height: 4em;
+   }
+ }
+/* 🔹 Large Screens (≥ 1600px)  */
+ @media (min-width: 1600px) {
+  .status{
+    margin-bottom: 2em;
+    margin-top: 1em;
+  }
+  header{
+    margin-top: 4em;
+  }
+  #restartGameBtn{
+    font-size: 1.5em;
+    padding: 0.5em 2em;
+  }
+  .card {
+    width: 6.2em;
+    height: 6.2em;
+  }
+  #rulesOverlay{
+    max-width: 25em;
+    max-height: 18em;
+    font-size: x-large;
+  }
+  .startGame,.nextBtn{
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+  h2{
+    margin-bottom: 0.5em;
+    margin-top: 0.5em;
+  }
+  #creatorOverlay{
+    max-width: 33em;
+    max-height: 18em;
+  }
+  .nextBtn{
+    padding: 0.5em 2em;
+    font-size: 1em;
+  }
+} 

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Memory Match Game</title>
+<link rel="stylesheet" href="stylesheet.css">
+</head>
+<body>
+  <!-- Overlay -->
+   <section class="overlay">
+
+   <aside id="creatorOverlay">
+    <h1>Made by Mahin Zehra and Zohra N Khan</h1>
+    <button type="button" class="nextBtn">Next</button>
+   </aside>
+
+  <aside id="rulesOverlay">
+    <h2>Game Rules</h2>
+    <p>
+      Match all pairs of cards before the timer hits zero.<br>
+      Use your memory to find matching images quickly.<br>
+      Remember, time is limited, so be fast!<br> 
+      Have fun!
+    </p>
+    <button type="button" class="startGame">Start Game</button>
+  </aside>
+
+  <aside id="endGameOverlay">
+  <h2>Congratulations!</h2>
+  <p>You completed all levels!</p>
+  <button type="button" id="restartOverlayBtn">Restart Game</button>
+  </aside>
+
+   </section>
+  
+<main id="mainContent">
+
+  <header>
+    <h1>Memory Match Game</h1>
+    <button id="mute">🔇</button>
+    <button id="unmute">🔊</button>
+  </header>
+  
+
+<section class="status">
+  <div id="time">TIME: 0</div>
+  <div id="moves">MOVES: 0</div>
+  <div id="pair">PAIRS: 0</div>
+  <div id="level">LEVEL: 1</div>
+</section>
+
+<section id="gameBoard">
+</section>
+<button type="button" id="restartGameBtn">Restart Game</button>
+</main>
+
+<!-- Audios that are used in project  -->
+<audio src="sounds/gameover.mp3" preload="auto" id="gameOver"></audio>
+<audio src="sounds/levelcomplete.wav" preload="auto" id="levelComplete"></audio>
+<audio src="sounds/cardflip.wav" preload="auto" id="cardFlip"></audio>
+<audio src="sounds/backgroundmusic.mp3" preload="auto" id="backgroundSound" loop></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
